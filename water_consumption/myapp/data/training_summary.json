@@ -1,0 +1,25 @@
+{
+  "model_comparison": [
+    {
+      "model": "Linear Regression",
+      "mae": 2021.3077,
+      "rmse": 2945.277,
+      "r2": 0.9434,
+      "selected": false
+    },
+    {
+      "model": "Random Forest",
+      "mae": 1755.7077,
+      "rmse": 2685.7579,
+      "r2": 0.953,
+      "selected": false
+    },
+    {
+      "model": "XGBoost",
+      "mae": 1774.266,
+      "rmse": 2763.8509,
+      "r2": 0.9502,
+      "selected": true
+    }
+  ]
+}

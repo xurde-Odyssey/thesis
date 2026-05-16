@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Consumption System Explanation</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --panel: #fffdf9;
+      --ink: #1b1a17;
+      --muted: #5d5a54;
+      --line: #ddd5c9;
+      --blue: #1f5f8b;
+      --green: #1f6b4f;
+      --orange: #b85a18;
+      --red: #9e2d2d;
+      --purple: #5e349d;
+      --shadow: 0 8px 30px rgba(27, 26, 23, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #f2eee7 0%, #f8f5ef 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .hero {
+      padding: 56px 24px 40px;
+      background:
+        radial-gradient(circle at top right, rgba(31,95,139,0.10), transparent 25%),
+        radial-gradient(circle at left, rgba(184,90,24,0.10), transparent 22%),
+        #191815;
+      color: #f6f3ee;
+    }
+
+    .hero-inner, .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    h1 {
+      margin: 14px 0 14px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.12;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 920px;
+      margin: 0;
+      color: rgba(246, 243, 238, 0.86);
+      font-size: 1.05rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .container {
+      padding: 28px 24px 64px;
+    }
+
+    .toc, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc {
+      padding: 22px 24px;
+      margin-top: -26px;
+      position: relative;
+    }
+
+    .toc h2, section h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+    }
+
+    .toc-grid, .grid-2, .grid-3 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .toc-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--blue);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f7f2ea;
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .card {
+      padding: 22px 24px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.95rem; }
+
+    ul, ol {
+      margin: 10px 0 0 20px;
+      padding: 0;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      background: #f2ece2;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      background: #161512;
+      color: #f6f3ee;
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.93rem;
+      line-height: 1.45;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 10px;
+    }
+
+    th {
+      background: #f3ede4;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .blue { background: rgba(31,95,139,0.12); color: var(--blue); }
+    .green { background: rgba(31,107,79,0.12); color: var(--green); }
+    .orange { background: rgba(184,90,24,0.12); color: var(--orange); }
+    .red { background: rgba(158,45,45,0.12); color: var(--red); }
+    .purple { background: rgba(104,70,155,0.12); color: var(--purple); }
+
+    .warning {
+      border-left: 5px solid var(--red);
+      background: #fff7f7;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    .success {
+      border-left: 5px solid var(--green);
+      background: #f7fff9;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    .footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Project Deep Explanation</div>
+      <h1>Assessment of Current Water Consumption Pattern and Demand Forecasting Using Machine Learning Techniques</h1>
+      <p>
+        This document explains the uploaded project as a complete software and ML system:
+        folder structure, frontend, backend, data flow, forecasting logic, code relationships,
+        weaknesses, improvements, architecture diagrams, and viva support.
+      </p>
+      <div class="pill-row">
+        <div class="pill">Frontend: React + Vite + TypeScript</div>
+        <div class="pill">Backend: FastAPI + Pandas + scikit-learn + XGBoost</div>
+        <div class="pill">Data Source: CSV / Excel</div>
+        <div class="pill">Output: Forecast Dashboard</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toc">
+      <h2>Contents</h2>
+      <div class="toc-grid">
+        <a href="#folder">1. Folder Structure Breakdown</a>
+        <a href="#stack">2. Tech Stack Identification</a>
+        <a href="#workflow">3. Complete System Workflow</a>
+        <a href="#ml-arch">4. ML Architecture Overview</a>
+        <a href="#training">5. How Model Training Works</a>
+        <a href="#connection">6. Frontend-Backend Connection</a>
+        <a href="#frontend">7. Frontend Deep Analysis</a>
+        <a href="#backend">8. Backend Deep Analysis</a>
+        <a href="#datasets">9. Dataset Analysis</a>
+        <a href="#issues">10. Bugs and Weaknesses</a>
+        <a href="#runbook">11. How to Run the App Properly</a>
+        <a href="#improvements">12. Suggested Improvements</a>
+        <a href="#diagrams">13. Architecture and Pipeline Diagrams</a>
+        <a href="#viva">14. Viva Support</a>
+        <a href="#cross-validation">15. Cross Validation</a>
+        <a href="#chart-reading">16. Chart Reading Guide</a>
+      </div>
+    </div>
+
+    <section id="folder">
+      <h2>1. Folder Structure Breakdown</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge blue">Main Folders</div>
+          <table>
+            <tr><th>Path</th><th>Purpose</th></tr>
+            <tr><td><code>frontend/water-consumption/</code></td><td>Main React frontend application.</td></tr>
+            <tr><td><code>myapp/</code></td><td>FastAPI backend, datasets, and saved ML models.</td></tr>
+            <tr><td><code>myapp/linear_regression/</code></td><td>Saved Linear Regression models.</td></tr>
+            <tr><td><code>myapp/random_forest/</code></td><td>Saved Random Forest models.</td></tr>
+            <tr><td><code>myapp/xg_boost/</code></td><td>Saved XGBoost models.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="badge orange">Important Files</div>
+          <table>
+            <tr><th>File</th><th>Role</th></tr>
+            <tr><td><code>myapp/app.py</code></td><td>Main backend API, training endpoint, analytics endpoint, forecast generation.</td></tr>
+            <tr><td><code>frontend/water-consumption/src/App.tsx</code></td><td>Frontend router.</td></tr>
+            <tr><td><code>frontend/water-consumption/src/pages/dashboard.tsx</code></td><td>Training upload UI.</td></tr>
+            <tr><td><code>frontend/water-consumption/src/pages/analytics.tsx</code></td><td>Live dashboard UI connected to backend.</td></tr>
+            <tr><td><code>frontend/water-consumption/src/services/api.tsx</code></td><td>Frontend API calls.</td></tr>
+            <tr><td><code>myapp/dataset.csv</code></td><td>Clean model-ready dataset.</td></tr>
+            <tr><td><code>myapp/all_data.csv</code></td><td>Main analytics + historical + forecast source data.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge purple">Extra Notes</div>
+        <ul>
+          <li><code>frontend/package.json</code> exists outside the real app and appears to be a stray package file.</li>
+          <li><code>frontend/water-consumption/node_modules/</code> and <code>myapp/venv/</code> are committed into the project. They are environment artifacts, not core source.</li>
+          <li><code>myapp/All in one data.xlsx</code>, <code>ward4567.xlsx</code>, and <code>Mahesh devkota1.pdf</code> are supporting thesis/data artifacts.</li>
+          <li><code>myapp/data/data.csv</code> is not actually a CSV; it is a binary serialized file with a misleading filename.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>2. Tech Stack Identification</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge blue">Frontend</div>
+          <ul>
+            <li>React 19</li>
+            <li>TypeScript</li>
+            <li>Vite</li>
+            <li>React Router 7</li>
+            <li>Recharts</li>
+            <li>Lucide React icons</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge green">Backend</div>
+          <ul>
+            <li>FastAPI</li>
+            <li>CORS Middleware</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Joblib</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge orange">Machine Learning</div>
+          <ul>
+            <li>scikit-learn LinearRegression</li>
+            <li>scikit-learn RandomForestRegressor</li>
+            <li>XGBoost XGBRegressor</li>
+            <li>TimeSeriesSplit</li>
+            <li>cross_val_score</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>3. Complete System Workflow</h2>
+      <div class="card">
+        <div class="badge blue">End-to-End Flow</div>
+        <pre>Raw CSV Upload
+-> POST /train-model
+-> Pandas reads file
+-> Sort by ward, year, month
+-> Drop null rows
+-> Train models:
+   1. Population model
+   2. Tap connection model
+   3. Water demand model
+-> Save .pkl files
+-> Save cleaned training_data.csv
+-> Save training_summary.json
+-> GET /analytics
+-> Load saved models + active training_data.csv
+-> Predict historical demand for comparison
+-> Detect last available historical month
+-> Build future ward-month grid from first missing month onward
+-> Predict future population
+-> Predict future no_of_taps
+-> Predict future demand
+-> Aggregate KPIs and yearly values
+-> Send JSON response
+-> React dashboard renders charts and KPI cards</pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge green">Beginner-Friendly Explanation</div>
+          <p>
+            The system takes past water-related data, trains machine learning models, predicts future
+            values for population, tap connections, and demand, then shows those predictions in a dashboard.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge purple">Technical Explanation</div>
+          <p>
+            The live system is a chained regression architecture. It first forecasts population,
+            then uses predicted population to forecast taps, and finally uses both to estimate future water demand.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ml-arch">
+      <h2>4. ML Architecture Overview</h2>
+      <div class="card">
+        <div class="badge orange">Actual Live ML Pipeline</div>
+        <table>
+          <tr><th>Stage</th><th>Target</th><th>Features</th><th>Used in Analytics</th></tr>
+          <tr><td>1</td><td><code>population</code></td><td><code>ward, year, month</code></td><td>Linear Regression model</td></tr>
+          <tr><td>2</td><td><code>no_of_taps</code></td><td><code>population, ward, year, month</code></td><td>Linear Regression model</td></tr>
+          <tr><td>3</td><td><code>demand</code></td><td><code>ward, year, month, population, no_of_taps, holidays</code></td><td>XGBoost model</td></tr>
+        </table>
+      </div>
+
+      <div class="warning">
+        This is not a strong time-series forecasting design yet. The live backend does not use lagged demand,
+        rolling windows, seasonal encoding, weather, or leakage-safe evaluation for the displayed metrics.
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge blue">Linear Regression</div>
+          <p class="small">Simple, fast, and interpretable. Good as a baseline. Weak for nonlinear behavior.</p>
+        </div>
+        <div class="card">
+          <div class="badge green">Random Forest</div>
+          <p class="small">Handles nonlinear relationships well. Weak for long-term extrapolation across future years.</p>
+        </div>
+        <div class="card">
+          <div class="badge orange">XGBoost</div>
+          <p class="small">Usually strongest tabular model here. Better fit power, but still not a full seasonal time-series model.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="training">
+      <h2>5. How Model Training Works</h2>
+      <div class="card">
+        <div class="badge green">Training Endpoint Logic</div>
+        <p>
+          Training happens inside <code>POST /train-model</code> in <code>myapp/app.py</code>. The frontend uploads a CSV,
+          the backend validates the required columns, converts every required field to numeric, sorts the records by
+          <code>ward, year, month</code>, removes rows with invalid or missing values, and then fits multiple regression models.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <div class="badge blue">Step 1</div>
+          <h3>Data Validation and Cleaning</h3>
+          <ul>
+            <li>Accepted input is CSV only.</li>
+            <li>Required columns are <code>year</code>, <code>ward</code>, <code>month</code>, <code>demand</code>, <code>population</code>, <code>holidays</code>, and <code>no_of_taps</code>.</li>
+            <li>All required columns are converted to numeric values.</li>
+            <li>Rows that become invalid after conversion are dropped.</li>
+            <li>The cleaned dataset is saved as <code>myapp/data/training_data.csv</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="badge purple">Step 2</div>
+          <h3>Feature-Target Split</h3>
+          <table>
+            <tr><th>Prediction Task</th><th>Features</th><th>Target</th></tr>
+            <tr><td>Population</td><td><code>ward, year, month</code></td><td><code>population</code></td></tr>
+            <tr><td>Tap connections</td><td><code>population, ward, year, month</code></td><td><code>no_of_taps</code></td></tr>
+            <tr><td>Water demand</td><td><code>ward, year, month, population, no_of_taps, holidays</code></td><td><code>demand</code></td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="badge orange">Step 3</div>
+          <h3>Model Families Trained</h3>
+          <ul>
+            <li>Population: Linear Regression, Random Forest, and XGBoost are all trained.</li>
+            <li>Taps: Linear Regression, Random Forest, and XGBoost are all trained.</li>
+            <li>Demand: Random Forest and XGBoost are trained.</li>
+            <li>There is no separate Linear Regression demand model in the saved live pipeline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge orange">What the System Actually Deploys</div>
+        <p>
+          Even though several models are trained, the dashboard does not use all of them. The deployed pipeline is fixed:
+          <strong>Linear Regression</strong> is used for population prediction, <strong>Linear Regression</strong> is used for
+          tap prediction, and <strong>XGBoost</strong> is used for water demand prediction. Those deployed model files are saved into:
+        </p>
+        <ul>
+          <li><code>myapp/linear_regression/population_model.pkl</code></li>
+          <li><code>myapp/linear_regression/tap_model.pkl</code></li>
+          <li><code>myapp/xg_boost/cons_model.pkl</code></li>
+        </ul>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="badge red">Evaluation Returned After Training</div>
+          <ul>
+            <li><code>fit_mae</code>, <code>fit_rmse</code>, and <code>fit_r2</code> are calculated on the same dataset used for fitting.</li>
+            <li><code>time_series_cv_r2</code> is computed with <code>TimeSeriesSplit</code> only when there are enough rows.</li>
+            <li>In this implementation, the time-series cross-validation uses up to <strong>4 folds</strong> (<code>n_splits = min(4, len(X)-1)</code>), so under normal dataset size it is a <strong>4-fold TimeSeriesSplit</strong>.</li>
+            <li>A separate demand-model comparison uses a <strong>chronological 80/20 split</strong>, meaning <strong>80% of the earlier records are used for training</strong> and <strong>20% of the latest records are used for testing</strong>.</li>
+            <li>The split is <strong>not random</strong>; it keeps time order so the test set behaves like a future period, which is more appropriate for forecasting viva discussion.</li>
+            <li>The model comparison summary is saved to <code>myapp/data/training_summary.json</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="badge green">Chained Forecasting Logic</div>
+          <ol>
+            <li>Predict future population from <code>ward, year, month</code>.</li>
+            <li>Use predicted population to estimate future tap connections.</li>
+            <li>Use predicted population, predicted taps, and holidays to estimate future water demand.</li>
+            <li>Show historical rows as provided and start forecasting only from the first month missing in the dataset.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="warning">
+        Important limitation: the training endpoint mainly measures fit on the training data itself. That means the returned accuracy
+        numbers are useful for system explanation, but they are not the same as a strict unseen-future forecasting benchmark.
+      </div>
+    </section>
+
+    <section id="connection">
+      <h2>6. Frontend-Backend Connection</h2>
+      <div class="card">
+        <div class="badge blue">API Communication</div>
+        <ul>
+          <li><code>src/services/api.tsx</code> uses base URL <code>http://127.0.0.1:8000</code>.</li>
+          <li><code>trainModel(formData)</code> sends <code>POST /train-model</code>.</li>
+          <li><code>analytics()</code> sends <code>GET /analytics</code>.</li>
+          <li>The frontend sends a bearer token from localStorage, but the backend does not validate it.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge purple">Data Contract</div>
+        <pre>{
+  "kpis": { ... },
+  "consumption": [ ...historical + forecast rows... ],
+  "yearly_data": [ ...aggregated yearly rows... ],
+  "comparision_data": [ ...actual vs predicted monthly sums... ]
+}</pre>
+      </div>
+    </section>
+
+    <section id="frontend">
+      <h2>7. Frontend Deep Analysis</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge blue">Architecture</div>
+          <ul>
+            <li><code>src/main.tsx</code> bootstraps the React app.</li>
+            <li><code>src/App.tsx</code> defines routes.</li>
+            <li><code>src/components/layouts/layout.tsx</code> currently returns only <code>Outlet</code>; navbar/sidebar are commented out.</li>
+            <li>Live route pages are mainly <code>/</code> and <code>/analytics</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge orange">Pages</div>
+          <ul>
+            <li><code>dashboard.tsx</code>: file upload and training trigger.</li>
+            <li><code>analytics.tsx</code>: live dashboard with charts and KPI cards.</li>
+            <li><code>test.tsx</code>: long static thesis-style explanatory page.</li>
+            <li><code>test2.tsx</code> and <code>analytics2.tsx</code>: experimental UI variants.</li>
+            <li><code>model.tsx</code>: unused upload page prototype.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge green">Visualization Logic in analytics.tsx</div>
+        <ul>
+          <li>Fetches backend analytics on mount using <code>useEffect</code>.</li>
+          <li>Stores <code>consumption</code>, <code>yearlydata</code>, <code>comparisiondata</code>, and <code>kpis</code> in local component state.</li>
+          <li>Filters all records by selected ward.</li>
+          <li>Builds display fields such as <code>displayDate</code>, <code>historicalDemand</code>, and <code>forecastDemand</code>.</li>
+          <li>Uses Recharts <code>AreaChart</code>, <code>Line</code>, <code>Bar</code>, and <code>ComposedChart</code>.</li>
+        </ul>
+      </div>
+
+      <div class="warning">
+        Frontend state management is minimal and acceptable for a prototype, but there is no loading state,
+        no retry logic, no schema validation, and no robust error UI.
+      </div>
+    </section>
+
+    <section id="backend">
+      <h2>8. Backend Deep Analysis</h2>
+      <div class="card">
+        <div class="badge green">Backend Framework Detection</div>
+        <p>
+          The backend is <strong>FastAPI</strong>, confirmed by <code>app = FastAPI()</code> in <code>myapp/app.py</code>.
+          It is not Flask, Django, or FastAPI-like; it is directly FastAPI.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <div class="badge blue">Route 1</div>
+          <h3><code>POST /train-model</code></h3>
+          <p class="small">Reads CSV, validates columns, cleans records, trains multiple regression models, saves model files and training metadata.</p>
+        </div>
+        <div class="card">
+          <div class="badge orange">Route 2</div>
+          <h3><code>GET /analytics</code></h3>
+          <p class="small">Loads saved models and <code>all_data.csv</code>, predicts historical demand, generates future forecasts and KPIs.</p>
+        </div>
+        <div class="card">
+          <div class="badge red">Route 3</div>
+          <h3><code>GET /predict-consumption</code></h3>
+          <p class="small">Broken. It loads wrong filenames and returns only population instead of a full demand prediction.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge purple">Preprocessing and Training Logic</div>
+        <ul>
+          <li>Sort by <code>ward, year, month</code>.</li>
+          <li>Drop null values only.</li>
+          <li>No scaling.</li>
+          <li>No one-hot encoding.</li>
+          <li>No missing-value imputation.</li>
+          <li>No lag features.</li>
+          <li>No seasonal transforms like sine/cosine of month.</li>
+          <li>No holdout-based evaluation returned from training.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge orange">Forecast Generation</div>
+        <ol>
+          <li>Load the active cleaned historical dataset.</li>
+          <li>Detect the last available historical month in that dataset.</li>
+          <li>Create future rows from the next missing month for all wards.</li>
+          <li>Use monthly average historical holidays for future rows.</li>
+          <li>Predict future population.</li>
+          <li>Predict future number of taps using predicted population.</li>
+          <li>Predict future demand using predicted taps and population.</li>
+          <li>Merge historical and future records for dashboard display.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="datasets">
+      <h2>9. Dataset Analysis</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge blue">dataset.csv</div>
+          <ul>
+            <li>Rows: 1080</li>
+            <li>Columns: <code>year, ward, month, demand, population, holidays, no_of_taps</code></li>
+            <li>Years: 2072 to 2081</li>
+            <li>No null values</li>
+            <li>No zero demand values</li>
+            <li>Looks cleaner and more training-friendly</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge orange">all_data.csv</div>
+          <ul>
+            <li>Rows: 1188</li>
+            <li>Columns: same 7 columns</li>
+            <li>Years: 2072 to 2082</li>
+            <li>Contains 270 zero-demand rows</li>
+            <li>Contains 252 zero-tap rows</li>
+            <li>Contains 9 missing holiday values</li>
+            <li>Used by live analytics endpoint</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge purple">Feature and Target Mapping</div>
+        <table>
+          <tr><th>Model</th><th>Input Features</th><th>Target</th></tr>
+          <tr><td>Population</td><td><code>ward, year, month</code></td><td><code>population</code></td></tr>
+          <tr><td>Taps</td><td><code>population, ward, year, month</code></td><td><code>no_of_taps</code></td></tr>
+          <tr><td>Demand</td><td><code>ward, year, month, population, no_of_taps, holidays</code></td><td><code>demand</code></td></tr>
+        </table>
+      </div>
+
+      <div class="warning">
+        The live system does not currently implement proper data cleaning beyond null removal.
+        That is weak for a thesis claiming forecasting rigor.
+      </div>
+    </section>
+
+    <section id="issues">
+      <h2>10. Bugs and Weaknesses</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge red">Code Bugs</div>
+          <ul>
+            <li><code>/predict-consumption</code> loads wrong filenames and is functionally broken.</li>
+            <li>Frontend allows <code>.xlsx</code> upload, but backend only uses <code>pd.read_csv()</code>.</li>
+            <li><code>dashboard.tsx</code> expects <code>response.results</code>, but backend returns only a message.</li>
+            <li><code>test2.tsx</code> renders <code>&lt;Kpi /&gt;</code> without props.</li>
+            <li>Build failed because checked-in <code>node_modules/.bin/tsc</code> and <code>vite</code> are not executable.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge orange">Architecture Problems</div>
+          <ul>
+            <li>Everything is packed into one backend file: <code>app.py</code>.</li>
+            <li>No service layer, schema layer, or configuration abstraction.</li>
+            <li>No database.</li>
+            <li>No test suite.</li>
+            <li>No background job queue for model training.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="badge purple">ML Weaknesses</div>
+          <ul>
+            <li>Displayed MAE and RMSE are computed on historical fit, not a real unseen test set.</li>
+            <li>Cross-validation score is only computed for a fresh XGBoost model in <code>/analytics</code>, not the displayed saved pipeline as a full system.</li>
+            <li>Future holidays are hardcoded to zero.</li>
+            <li>No demand lag features despite time-series nature.</li>
+            <li>Tree models are weak at extrapolating future years beyond seen ranges.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge red">Security and Scalability</div>
+          <ul>
+            <li>No actual authentication on backend.</li>
+            <li>No validation of uploaded file size or content.</li>
+            <li>No rate limiting.</li>
+            <li>Retraining inside a request can block the server.</li>
+            <li>CSV files and models are loaded directly from local disk every time.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="runbook">
+      <h2>11. How to Run the App Properly</h2>
+      <div class="card">
+        <div class="badge blue">Correct Startup Order</div>
+        <ol>
+          <li>Start the backend first.</li>
+          <li>Then start the frontend.</li>
+          <li>Open the frontend in the browser.</li>
+          <li>Use the dashboard to upload data or visit the analytics page to view charts.</li>
+        </ol>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="badge green">Backend Steps</div>
+          <p><strong>Working directory:</strong> <code>water_consumption/myapp</code></p>
+          <pre>cd water_consumption/myapp
+
+# activate the Python environment if needed
+# Windows-style venv is present in the repo, but on a clean machine
+# it is better to create a fresh environment
+
+python -m venv .venv
+source .venv/bin/activate
+
+pip install fastapi uvicorn pandas numpy scikit-learn xgboost python-multipart joblib
+
+uvicorn app:app --reload --host 127.0.0.1 --port 8000</pre>
+          <p class="small muted">
+            Backend URL: <code>http://127.0.0.1:8000</code>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="badge orange">Frontend Steps</div>
+          <p><strong>Working directory:</strong> <code>water_consumption/frontend/water-consumption</code></p>
+          <pre>cd water_consumption/frontend/water-consumption
+
+npm install
+npm run dev</pre>
+          <p class="small muted">
+            Frontend URL: usually <code>http://localhost:5173</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge purple">How the Local Setup Connects</div>
+        <ul>
+          <li>The frontend calls <code>http://127.0.0.1:8000</code> from <code>src/services/api.tsx</code>.</li>
+          <li>The backend CORS configuration explicitly allows <code>http://localhost:5173</code>.</li>
+          <li>This means the expected local dev setup is:
+            frontend at <code>localhost:5173</code> and backend at <code>127.0.0.1:8000</code>.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge blue">Recommended Usage Flow</div>
+        <ol>
+          <li>Start backend server.</li>
+          <li>Start frontend dev server.</li>
+          <li>Open the frontend root page <code>/</code>.</li>
+          <li>Upload a CSV file from the dashboard.</li>
+          <li>After training completes, open <code>/analytics</code> to inspect KPI cards and forecast charts.</li>
+        </ol>
+      </div>
+
+      <div class="warning">
+        Current project issues may prevent a clean run without fixes:
+        <ul>
+          <li>The frontend accepts <code>.xlsx</code> uploads, but the backend only reads CSV using <code>pd.read_csv()</code>.</li>
+          <li>The backend sends only a success message after training, but the dashboard expects detailed <code>results</code>.</li>
+          <li>The backend route <code>/predict-consumption</code> is incomplete and should not be treated as production-ready.</li>
+        </ul>
+      </div>
+
+      <div class="success">
+        Practical advice: if you want the highest chance of success, use <strong>CSV only</strong>, run the backend first,
+        then run the frontend with <code>npm run dev</code>, and use the live pages <code>/</code> and <code>/analytics</code>.
+      </div>
+    </section>
+
+    <section id="improvements">
+      <h2>12. Suggested Improvements</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge blue">ML</div>
+          <ul>
+            <li>Add lag features: demand lag1, lag2, lag3.</li>
+            <li>Add rolling means and rolling max.</li>
+            <li>Add seasonal encoding with sin/cos month.</li>
+            <li>Use proper train/validation/test chronological splits.</li>
+            <li>Compare LightGBM, XGBoost, SARIMAX, TFT.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge green">Data and Database</div>
+          <ul>
+            <li>Move CSV to PostgreSQL.</li>
+            <li>Use TimescaleDB for time-series management.</li>
+            <li>Use PostGIS for ward map boundaries.</li>
+            <li>Store raw, cleaned, and feature-engineered datasets separately.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="badge orange">Product and Deployment</div>
+          <ul>
+            <li>Add Docker for frontend and backend.</li>
+            <li>Use Nginx + Uvicorn/Gunicorn.</li>
+            <li>Add JWT auth and role management.</li>
+            <li>Add map dashboard and real-time telemetry ingestion.</li>
+            <li>Add CI/CD pipeline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="success">
+        For a stronger thesis defense, the best improvement is not only "better model accuracy" but
+        "better evaluation credibility": strict chronological testing, explicit feature engineering,
+        and reproducible training reports.
+      </div>
+    </section>
+
+    <section id="diagrams">
+      <h2>13. Architecture and Pipeline Diagrams</h2>
+      <div class="card">
+        <div class="badge blue">System Architecture</div>
+        <pre>React Frontend
+  |
+  | HTTP fetch
+  v
+FastAPI Backend
+  |
+  | reads / writes
+  +--> CSV datasets
+  +--> Saved Joblib model files
+  |
+  | returns JSON
+  v
+Dashboard charts + KPI cards</pre>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge green">ML Pipeline Diagram</div>
+        <pre>Raw Data
+  -> Cleaning
+  -> Feature Selection
+  -> Population Model
+  -> Tap Model
+  -> Demand Model
+  -> Historical Comparison
+  -> Future Data Grid
+  -> Sequential Forecasting
+  -> Aggregation
+  -> API Response</pre>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge orange">Suggested Production Deployment</div>
+        <pre>User Browser
+  -> Nginx
+    -> React static build
+    -> FastAPI API
+      -> PostgreSQL / TimescaleDB / PostGIS
+      -> Model Registry / Object Storage
+      -> Background Worker for training
+      -> Monitoring / Logging</pre>
+      </div>
+    </section>
+
+    <section id="viva">
+      <h2>14. Viva Support</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge purple">Likely Viva Questions</div>
+          <ol>
+            <li>Why did you choose FastAPI?</li>
+            <li>Why use XGBoost for demand forecasting?</li>
+            <li>Why separate population, taps, and demand into chained models?</li>
+            <li>How do ward, month, and year affect demand?</li>
+            <li>Why is this forecasting problem time-series in nature?</li>
+            <li>How did you evaluate model performance?</li>
+            <li>What are the limitations of your current model?</li>
+            <li>How would you deploy this for a municipality?</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="badge red">Weak Points Examiners May Attack</div>
+          <ul>
+            <li>The live code is simpler than the richer ML story presented in static thesis-style pages.</li>
+            <li>Displayed metrics are optimistic because they rely on fitted historical data.</li>
+            <li>The system lacks strong time-series feature engineering.</li>
+            <li>There is no database and no production-grade security.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge green">Strong Defense Framing</div>
+        <ul>
+          <li>This project successfully demonstrates an end-to-end prototype: data ingestion, training, forecasting, analytics API, and dashboard visualization.</li>
+          <li>The chained model design reflects domain relationships: population influences tap growth, and both influence water demand.</li>
+          <li>The work is academically useful as a baseline system and clearly identifies where production and research improvements are needed.</li>
+          <li>The next stage is stronger time-series rigor, not a complete redesign from zero.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge blue">Suggested Answers</div>
+        <ol>
+          <li>
+            <strong>Why did you choose FastAPI?</strong>
+            <p class="small muted">
+              I chose FastAPI because the project is API-driven and needs clean HTTP endpoints for training and analytics.
+              FastAPI is lightweight, easy to structure for ML services, works well with Python data libraries such as
+              Pandas and scikit-learn, and automatically supports request validation and interactive API documentation.
+            </p>
+          </li>
+          <li>
+            <strong>Why use XGBoost for demand forecasting?</strong>
+            <p class="small muted">
+              I used XGBoost for the final demand stage because water demand depends on nonlinear interactions among
+              month, ward, holidays, population, tap connections, and recent demand behavior. XGBoost handles tabular
+              nonlinear data well and, in this project, it performed strongly on the chronological holdout comparison.
+              It is not a perfect time-series model, but it is a strong practical regression model for this prototype.
+            </p>
+          </li>
+          <li>
+            <strong>Why separate population, taps, and demand into chained models?</strong>
+            <p class="small muted">
+              I separated them because the municipal process itself is sequential. Population growth influences service
+              demand, population also influences tap expansion, and then both population and infrastructure influence water
+              demand. The chained design mirrors this real-world dependency and makes the system easier to explain.
+            </p>
+          </li>
+          <li>
+            <strong>How do ward, month, and year affect demand?</strong>
+            <p class="small muted">
+              Ward captures spatial differences in settlement density and usage pattern. Month captures seasonality and
+              recurring monthly variation, including holidays and consumption cycles. Year captures long-term growth,
+              because as time moves forward, population and tap coverage usually increase and demand tends to rise overall.
+            </p>
+          </li>
+          <li>
+            <strong>Why is this forecasting problem time-series in nature?</strong>
+            <p class="small muted">
+              It is time-series in nature because the records are ordered by month and year, and current demand depends
+              partly on past behavior. In the improved version of the model, lag features and rolling demand averages are
+              used so the model can learn temporal patterns instead of treating every row as fully independent.
+            </p>
+          </li>
+          <li>
+            <strong>How did you evaluate model performance?</strong>
+            <p class="small muted">
+              I evaluated the model in two ways. First, I used fit metrics such as MAE, RMSE, and R² on the trained data
+              to understand how well the model captures the historical pattern. Second, I used a chronological 80/20 split
+              for model comparison, where the first 80% of the ordered records are used for training and the last 20% are
+              used for testing as a future-like holdout period. I also report a TimeSeriesSplit mean R² for the deployed
+              demand model, and in this codebase that cross-validation uses up to 4 folds.
+            </p>
+            <p class="small muted">
+              TimeSeriesSplit mean R² means I split the ordered demand data into several sequential train-validation folds,
+              trained on earlier months, validated on later months, computed an R² score for each fold, and then took the
+              average of those R² values. In this codebase, the deployed demand model uses up to 4 such sequential folds,
+              which is safer than random splitting because it respects time order.
+            </p>
+          </li>
+          <li>
+            <strong>What are the limitations of your current model?</strong>
+            <p class="small muted">
+              The current system is still a prototype. It does not yet include richer external drivers such as weather,
+              rainfall, supply interruptions, or tariff changes. Some metrics are still optimistic because they include
+              fitted historical performance. The system also needs stronger production features such as database storage,
+              authentication, and more rigorous experiment tracking.
+            </p>
+          </li>
+          <li>
+            <strong>How would you deploy this for a municipality?</strong>
+            <p class="small muted">
+              For municipal deployment, I would separate the frontend and backend behind a web server, store data in a
+              proper database, schedule retraining as a background job, add authentication and role-based access, keep a
+              model registry for version control, and connect the dashboard to operational reporting workflows. That would
+              turn the thesis prototype into a maintainable planning support system.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="cross-validation">
+      <h2>15. Cross Validation</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge blue">What TimeSeriesSplit Mean R² Means</div>
+          <p>
+            <strong>TimeSeriesSplit mean R²</strong> is the average coefficient of determination obtained from several
+            sequential validation rounds on the deployed demand model.
+          </p>
+          <ul>
+            <li><strong>R²</strong> measures how much of the variation in water demand is explained by the model.</li>
+            <li>If R² is closer to <code>1</code>, the predictions match the pattern better.</li>
+            <li>If R² is near <code>0</code>, the model explains little beyond the baseline mean.</li>
+            <li>If R² becomes negative, the model performs worse than simply predicting the average demand.</li>
+            <li>The word <strong>mean</strong> means the code computes one R² score per fold and then averages them.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="badge green">How Cross Validation Is Implemented Here</div>
+          <ol>
+            <li>The backend first builds the demand training frame using the demand features and target values.</li>
+            <li>If there are at least 10 rows, it enables time-series cross-validation.</li>
+            <li>The code sets <code>n_splits = min(4, len(X)-1)</code>, so with a normal dataset it uses <strong>4 folds</strong>.</li>
+            <li><code>TimeSeriesSplit</code> keeps the rows in chronological order instead of shuffling them.</li>
+            <li>For each fold, the model trains on earlier observations and validates on the next later block of observations.</li>
+            <li>An R² score is calculated for each fold.</li>
+            <li>The system takes the average of those fold-level R² values and stores it as <code>time_series_cv_r2</code>.</li>
+            <li>That averaged value is what the analytics page presents as the deployed demand model reliability score.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge orange">Why This Is Better Than Random Cross Validation</div>
+        <ul>
+          <li>Forecasting data has a time order, so future records should not leak into past training folds.</li>
+          <li>Random k-fold would mix earlier and later months, which can make the score look unrealistically strong.</li>
+          <li>TimeSeriesSplit is more defensible in viva because it tests whether earlier demand patterns can explain later demand behavior.</li>
+          <li>In simple words: the model is repeatedly asked to learn from the past and predict a later period.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge red">Viva-Ready Short Answer</div>
+        <p class="small muted">
+          In my code, TimeSeriesSplit mean R² is the average R² score from sequential validation folds of the deployed
+          XGBoost demand model. The data is not shuffled. Earlier observations are used for training and later observations
+          are used for validation. The implementation uses up to 4 folds, so it gives a more realistic forecasting-oriented
+          estimate than random cross-validation.
+        </p>
+      </div>
+    </section>
+
+    <section id="chart-reading">
+      <h2>16. Chart Reading Guide</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="badge blue">Yearly Demand, Population, and Tap Connections (All Wards)</div>
+          <p>
+            This chart combines three yearly indicators for <strong>all wards together</strong> so the viewer can see how
+            total annual demand changes alongside demographic growth and service expansion.
+          </p>
+          <ul>
+            <li><strong>Orange bars</strong> represent total yearly water demand.</li>
+            <li><strong>Green line</strong> represents yearly population.</li>
+            <li><strong>Blue line</strong> represents yearly tap connections.</li>
+            <li>The <strong>left axis</strong> is used for demand and taps, while the <strong>right axis</strong> is used for population.</li>
+          </ul>
+          <p class="small muted">
+            Analytically, this chart shows a <strong>clear long-term upward trend</strong> in yearly water demand. The demand
+            bars do not rise at a perfectly constant rate; instead, they show <strong>year-over-year incremental change</strong>,
+            where each year is generally higher than the previous one, with some years showing stronger growth than others.
+            That means the series has an upward trajectory with varying growth intensity rather than a flat or unstable pattern.
+          </p>
+          <p class="small muted">
+            The <strong>population line</strong> rises more smoothly, indicating relatively stable demographic growth across the
+            years. In contrast, the <strong>demand bars</strong> show a steeper slope, which suggests that water demand is not
+            increasing only because population is increasing, but also because usage intensity, service expansion, and system
+            pressure are increasing over time. The <strong>tap connection line</strong> also moves upward, although at a lower
+            visual scale, showing gradual infrastructure expansion that supports the growth in served demand.
+          </p>
+          <p class="small muted">
+            From a comparative perspective, each year can be interpreted against the <strong>previous year baseline</strong>.
+            If the next bar is taller, that implies a positive year-on-year change; if the increase is small, growth has slowed;
+            if the increase is larger, demand acceleration is occurring. So the chart helps discuss not only trend direction,
+            but also <strong>growth pace</strong>, <strong>inter-annual variation</strong>, and whether demand is rising faster
+            than the underlying population base.
+          </p>
+          <p class="small muted">
+            In viva, you can say this chart is useful because it puts <strong>demand, people, and service coverage</strong>
+            into one figure and reveals both the <strong>structural trend</strong> and the <strong>relative gap between
+            variables</strong>. In other words, it helps argue that municipal demand growth is persistent, cumulative, and
+            closely linked with both demographic expansion and infrastructure development.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="badge green">Historical vs Forecasted Demand (All Wards)</div>
+          <p>
+            This chart shows the point where the system moves from <strong>observed historical demand</strong> to
+            <strong>model-generated future demand</strong> for all wards combined.
+          </p>
+          <ul>
+            <li><strong>Blue area/line</strong> shows historical monthly demand from the recorded dataset.</li>
+            <li><strong>Orange area/line</strong> shows forecasted monthly demand for the future five-year horizon.</li>
+            <li>The horizontal transition point is important because it marks where real records end and prediction begins.</li>
+            <li>The vertical axis shows total demand in cubic metres (m³).</li>
+          </ul>
+          <p class="small muted">
+            The historical segment shows a <strong>rising long-run trend</strong> combined with repeated <strong>seasonal
+            fluctuation</strong>. The line does not increase smoothly month by month. Instead, it rises and falls in recurring
+            cycles, which indicates seasonality, while the overall level of the series gradually shifts upward over time. This
+            means the system is experiencing both <strong>trend growth</strong> and <strong>within-year variation</strong>.
+          </p>
+          <p class="small muted">
+            The forecast segment continues that same logic. It does not produce a straight or constant projection; instead, it
+            preserves the oscillating shape of the monthly series while shifting the level upward. That suggests the deployed
+            model is not only forecasting higher future demand, but also carrying forward the <strong>seasonal peaks</strong>,
+            <strong>seasonal troughs</strong>, and <strong>monthly fluctuation structure</strong> learned from the historical data.
+          </p>
+          <p class="small muted">
+            This chart is also useful for <strong>comparison with the previous period</strong>. A given future month can be
+            compared with the same month in the previous year to discuss whether demand is expected to increase, remain stable,
+            or intensify. Because the forecasted curve generally sits above much of the earlier historical level, the chart
+            suggests a positive year-over-year demand shift in many periods, even though short-term fluctuations still occur.
+          </p>
+          <p class="small muted">
+            In viva, you can explain that this chart demonstrates three important behaviors at once:
+            <strong>trend</strong>, <strong>seasonality</strong>, and <strong>fluctuation</strong>. Trend shows that demand is
+            increasing over the long term; seasonality shows that some months systematically rise above others; fluctuation shows
+            that demand is not perfectly smooth even inside the same year. The chart therefore supports the argument that future
+            demand is expected to be higher overall, but still variable across months.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge purple">Actual vs Predicted Demand (All Wards)</div>
+        <p>
+          This validation chart compares the <strong>actual historical demand</strong> with the model's
+          <strong>predicted demand for the same months</strong>. It is used to judge how closely the deployed demand model
+          reproduces the observed pattern in the available data.
+        </p>
+        <ul>
+          <li><strong>Green line</strong> represents actual observed demand.</li>
+          <li><strong>Brown line</strong> represents the model's fitted or predicted demand.</li>
+          <li>When the two lines overlap closely, the model is capturing the historical pattern well.</li>
+          <li>When visible gaps appear, that indicates prediction error for those periods.</li>
+        </ul>
+        <p class="small muted">
+          Analytically, this chart is a <strong>fit-quality and pattern-tracking chart</strong>. The most important feature is
+          not just whether the predicted line is close in level, but whether it follows the same <strong>trend direction</strong>,
+          <strong>turning points</strong>, <strong>seasonal rises and falls</strong>, and <strong>short-term fluctuations</strong>
+          as the actual line.
+        </p>
+        <p class="small muted">
+          In this type of chart, a strong model should rise when actual demand rises, fall when actual demand falls, and remain
+          close during local peaks and troughs. If the predicted line consistently lags behind, overshoots, or smooths out sharp
+          movements too much, that would indicate weaker responsiveness. When the lines remain close through multiple changing
+          periods, it suggests the model is learning both the broader demand structure and the smaller month-to-month variation.
+        </p>
+        <p class="small muted">
+          This chart is also useful for discussing <strong>fluctuation matching</strong>. Real municipal demand is not perfectly
+          smooth, so a good regression model should capture not only the long-term upward trend but also the local irregularities
+          around that trend. Therefore, the smaller the gap between actual and predicted demand across the series, the more
+          convincing the model fit becomes.
+        </p>
+        <p class="small muted">
+          In viva, you can explain that this figure validates whether the deployed demand model can reproduce historical demand
+          behavior before trusting it for future forecasting. A close overlap means the model is tracking the historical pattern
+          with relatively low deviation; larger gaps at certain months indicate the remaining error or unexplained fluctuation.
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge orange">What These Two Charts Prove Together</div>
+        <ul>
+          <li>The yearly chart explains the structural drivers of demand growth: more population, more service connections, and stronger annual demand accumulation.</li>
+          <li>The historical-versus-forecast chart explains the temporal behavior of demand: long-term trend, recurring seasonal cycles, and month-to-month fluctuation.</li>
+          <li>The actual-versus-predicted chart explains model fit quality by showing how closely the model follows actual historical movement.</li>
+          <li>Together, they help defend <strong>why demand increases</strong>, <strong>how it behaves over time</strong>, and <strong>whether the model captures that behavior credibly</strong>.</li>
+          <li>For viva, this is a strong combination because one figure supports the socioeconomic story, one supports the forecasting story, and one supports the validation story.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="badge red">Viva-Ready Short Description</div>
+        <p class="small muted">
+          The yearly chart shows a sustained upward annual demand trend, with positive year-over-year change and stronger growth
+          in demand than in population alone, indicating increasing municipal pressure. The historical-versus-forecast chart
+          shows that the demand series contains both trend and seasonal fluctuation, and the forecast continues that same
+          structure into future periods rather than flattening it. The actual-versus-predicted chart shows that the deployed
+          model tracks the historical movement closely, which supports the reliability of the fitted demand pattern. Together,
+          the charts support the conclusion that future water demand is expected to increase overall, while still exhibiting
+          recurring seasonal peaks, troughs, and normal short-term fluctuation.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      File generated to help understand the full system quickly from both software and ML perspectives.
+    </div>
+  </main>
+</body>
+</html>
